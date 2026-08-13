@@ -3,7 +3,7 @@
 ### Senior Full-Stack & AI Integration Engineer
 
 <p align="left">
-  <img src="https://komarev.com/ghpvc/?username=denis-ershov&label=Profile%20views&color=e05a47&style=flat-square" alt="denis-ershov views" />
+  <img src="https://komarev.com/ghpvc/?username=denis-ershov&style=flat-square" alt="denis-ershov views" />
   <img src="https://img.shields.io/badge/Location-Moscow,%20Russia-0e75b6?style=flat-square&logo=googlemaps&logoColor=white" alt="Location" />
 </p>
 
