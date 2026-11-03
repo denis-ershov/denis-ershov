@@ -22,29 +22,34 @@
 ## 📁 Избранные проекты / Featured Projects
 
 ### 🎌 [AniSync](https://github.com/denis-ershov/anisync)
-> **Единый центр управления медиатекой (аниме, релизы, автоматический поиск торрентов).**
-* **Стек**: Next.js 15 (App Router), React 19, TypeScript, PostgreSQL, Drizzle ORM, Redis / BullMQ, Serwist (PWA).
-* **Фичи**: Двусторонняя синхронизация (Shikimori, AniList, MAL), умный Telegram-бот с отправкой magnet-ссылок, фоновые воркеры для фоновой работы без зависаний UI.
+> **Единый центр управления медиатекой ([anisync.ru](https://anisync.ru)): аниме, кинопремьеры и автоматический поиск раздач.**
+* **Стек**: Next.js 15 (App Router), React 19, TypeScript, PostgreSQL, Drizzle ORM, Redis / BullMQ, Serwist (PWA), Tailwind CSS.
+* **Фичи**: Модульная архитектура (Anime, Releases, Torrents). Двусторонняя синхронизация списков и прогресса (Shikimori, AniList, MyAnimeList), календарь мировых кинопремьер (TMDB Watchlist), умный автопоиск торрентов (Smart Torrent Hunting) через Prowlarr с отсевом экранок (CAM/TS), фоновые очереди без блокировки UI и Telegram-бот для уведомлений и отправки magnet-ссылок.
 
 ### ⚙️ [OpenStream Engine](https://github.com/denis-ershov/OpenStream-Engine)
-> **Исследовательский проект умной маршрутизации стриминга без MITM.**
-* **Стек**: Rust, Python, Playwright, OpenWrt, Shell.
-* **Фичи**: Реализация geo-split egress маршрутизации запросов (Twitch GQL/usher) через VPS для обхода SSAI-рекламы на роутере без необходимости устанавливать сертификаты на ТВ и другие клиенты.
+> **Кроссплатформенный движок декларативной маршрутизации сетевого трафика (Policy-Based Routing).**
+* **Стек**: Rust (`openstream-core`), OpenWrt 24.10, Linux nftables, Sing-box / Mihomo, Shell, LuCI.
+* **Фичи**: Концепция «One Rule. Every Platform. Zero Overhead.» с единым форматом правил (`.osrule.yaml`), сверхлегкое ядро на Rust с поиском доменов через Reverse Suffix Trie и подсетей по LPM (память VmRSS ≈ 2.8 МБ), гранулярный роутинг стриминга и медиасервисов (Twitch, YouTube, Discord), Anti-DPI и селективное туннелирование без расшифровки TLS (No MITM) и без установки корневых CA-сертификатов на клиентские устройства.
 
 ### 🔄 [weeek-to-linear](https://github.com/denis-ershov/weeek-to-linear)
-> **Утилита миграции рабочего окружения из WEEEK в Linear.**
-* **Стек**: TypeScript, Node.js, Vitest, Tsup.
-* **Фичи**: Перенос проектов, задач, канбан-досок, вложенных подзадач, базы знаний, тегов, дедлайнов и исполнителей через API.
+> **Инструмент миграции рабочего окружения из WEEEK в Linear с поддержкой Web UI и CLI.**
+* **Стек**: TypeScript 5, Node.js (>=22), Fastify, SSE, Vitest, Tsup, Tailwind CSS.
+* **Фичи**: Комплексный перенос проектов, задач, многоуровневых подзадач, комментариев (с сохранением Markdown и сопоставлением авторов), кастомных полей, колонок канбан-досок с автосозданием отсутствующих Workflow States в Linear, сопоставление исполнителей и наблюдателей (Subscribers / Watchers), сохранение состояния для безопасного перезапуска (`state.json`), симуляция `--dry-run`, Web UI в стиле Linear/Vercel с живым SSE-стримингом прогресса.
+
+### ▶️ [YouTube Autopilot](https://github.com/denis-ershov/YouTube-Autopilot)
+> **Интеллектуальное браузерное расширение для автоматизации рутинных действий на YouTube с учетом честного времени просмотра.**
+* **Стек**: React 19, TypeScript, WXT (Next-Gen Extension Framework), Tailwind CSS, Chrome MV3, Firefox MV2.
+* **Фичи**: Алгоритм честного времени просмотра `RealWatchTracker` (учет реальных интервалов непрерывного воспроизведения, скорости 1x–2x и активности вкладок вместо примитивных кликов), режим перемотки (Seek to 90%), конструктор правил автоматизации (Rule Engine: ЕСЛИ → КОГДА → ТОГДА) для автолайков и управления плейлистами, интерактивный Approval Mode и тихий фоновый режим.
 
 ### 🇷🇺 [previews-for-ttv-yt-russian-language](https://github.com/denis-ershov/previews-for-ttv-yt-russian-language)
-> **Пользовательский скрипт русификации настроек популярного браузерного расширения Previews.**
-* **Стек**: JavaScript / Userscript (Tampermonkey, Violentmonkey).
-* **Фичи**: Динамическое добавление русской локализации в DOM-дерево расширения на Twitch, YouTube и Kick, предотвращение дублирования элементов и оптимизация производительности.
+> **Пользовательский скрипт русификации настроек расширения Previews для Twitch, YouTube и Kick.**
+* **Стек**: JavaScript / Userscript (Tampermonkey, Violentmonkey, Greasemonkey).
+* **Фичи**: Динамическое добавление русской локализации в DOM-дерево расширения на Twitch, YouTube и Kick, предотвращение дублирования элементов, оптимизированный MutationObserver и легкая интеграция без задержек в интерфейсе.
 
 ### 🔌 [pllat-date-filter](https://github.com/denis-ershov/pllat-date-filter)
-> **WordPress плагин фильтрации по датам для Polylang Automatic AI Translation.**
-* **Стек**: PHP, WordPress API, JS, CSS.
-* **Фичи**: Гибкая фильтрация публикаций по датам для перевода, автоматический сдвиг дат по расписанию для обхода лимитов Bulk Size, логирование отладки и оптимизация запросов к БД.
+> **WordPress плагин умной фильтрации по датам для Polylang Automatic AI Translation.**
+* **Стек**: PHP, WordPress API, JavaScript, CSS.
+* **Фичи**: Гибкая фильтрация публикаций по конкретным датам или диапазонам для автоматического перевода, автосдвиг даты по расписанию для обхода лимитов Bulk Size, встроенное кэширование запросов к БД, защита от утечек памяти и нативная интеграция в админку WordPress.
 
 ---
 
