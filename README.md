@@ -1,75 +1,138 @@
-# Привет 👋, я Денис Ершов
+# Денис Ершов
 
-### Senior Full-Stack & AI Engineer · AI Systems · Backend Architecture
+**Senior Full-Stack & AI Systems Engineer**  
+`Production AI Systems · Backend Architecture · Business Automation`
+
+Проектирую и довожу до продакшена сложные цифровые продукты полного цикла — от системной архитектуры, БД и очередей до прикладных AI-пайплайнов, веб-интерфейсов и эксплуатации.
+
+[Telegram](https://t.me/den1s_ershov) · [Email](mailto:dns.esv@gmail.com) · Москва (`UTC+3`) · Remote · International Collaboration · B2B · Full-time
+
+---
+
+## Engineering Focus
+
+| Направление | Специализация |
+| :--- | :--- |
+| **System Architecture** | Асинхронные backend-системы, изоляция данных и очередей, отказоустойчивые воркеры и production-инфраструктура |
+| **Applied AI Engineering** | Каскадные LLM-пайплайны, AI-агенты (`ReAct`, `MCP`, `Tool Calling`), RAG, семантическая обработка и Quality Engineering |
+| **Product & B2B Engineering** | Full-cycle разработка, интеграции маркетплейсов и CRM, аналитика и автоматизация бизнес-процессов |
+
+---
+
+## Production & Commercial Systems (Private)
+
+Основная часть коммерческой разработки ведётся в приватных репозиториях. Ниже — ключевые системы в эксплуатации.
+
+### 1. FAYFO — AI-платформа полного цикла для контента и мультиканальной дистрибуции
+`Solo / Lead Full-Stack & AI Systems Engineer` · `С нуля до Production` · `Private Repo`
+
+Единая платформа автоматизации контентного цикла: агрегация, семантическая фильтрация, многошаговая LLM-обработка, генерация визуала, контроль качества, автопостинг и SEO-аналитика. Архитектура, разработка и production-сопровождение платформы — зона единоличной инженерной ответственности.
+
+**Масштаб и характеристики эксплуатации:**
+- **7 типов источников контента** · **5 каналов автоматической публикации** + публичные RSS-ленты
+- **3 изолированные базы PostgreSQL** (`PgBouncer`) и **4 контура Redis**
+- **160+ файлов автоматизированных тестов** (`pytest`) и **98 версионированных SQL-миграций**
+
+<details>
+<summary><b>Технические детали архитектуры FAYFO</b></summary>
+
+- **Бэкенд и эксплуатация:** `Python 3.12+`, `FastAPI` (`Core API /api/core/v1`, `BFF /api/bff/v1`, `WebSocket`), `SQLAlchemy 2.0 (asyncpg)`, `Pydantic v2`, `RBAC`, `APScheduler`, долгоживущие сервисы под `systemd` + `Nginx`, архитектурная документация (`docs/*_ARCHITECTURE.md`) и runbook'и интеграций.
+- **Изоляция данных и очередей:**
+  - **PostgreSQL (3 БД):** разделение основной бизнес-БД, контура сырого парсинга и контура рерайта для изоляции конкурирующих нагрузок и независимого масштабирования.
+  - **Redis (4 контура):** изоляция кеша/локов админки, векторных эмбеддингов, очередей парсинга и раздельных очередей рерайта (Стандарт / Турбо).
+- **Парсинг и дедупликация:** сайты, RSS, Telegram, X (Twitter), Facebook, Threads, PDF + Турбо-режим; гибридное извлечение (HTTP/RSS, headless-браузеры `Camoufox` / `Playwright`, LLM-экстракция), ротация прокси с `circuit breaker`; дедупликация на эмбеддингах (Redis / `pgvector`) и хеш-индексах.
+- **LLM, визуал и Quality Engine:** каскадные промпты с версионированием, переменными, diff-историей и веб-обогащением (Perplexity / search-модели), пакетный `Dump Rewrite`, редакционный аудит и AI-детекторы с Telegram-алертами; T2I/I2I-генерация (Runware Seedream, Ideogram, GPT-Image, FLUX, Replicate) + фотобанк с переиспользованием семантически похожих изображений.
+- **OAuth-публикация и аналитика:** Telegram, X (`OAuth 2.0 PKCE` с синхронизацией одноразовых refresh-токенов), Facebook Pages, Threads, Instagram (фото и карусели); шифрование токенов (`Fernet`) и проактивное продление Meta-токенов каждые 12 ч под `PG advisory lock`; интеграция Google Search Console (Web / News / Discover, URL Inspection API).
+- **Фронтенд:** `React 19`, `TypeScript`, `Vite 7`, `Tailwind CSS v4`, `Radix UI`, `TanStack Query / Table / Virtual`, `TipTap`, `Recharts`, `i18next (ru/en)`, `PWA` + `Web Push (VAPID)`.
+
+</details>
+
+### 2. Платформа консолидации и аналитики маркетплейсов (Ozon · Wildberries · Яндекс.Маркет)
+`Backend & Full-Stack Engineer` · `Commercial` · `Private Repo`
+
+Автоматизация сбора и нормализации данных **3 маркетплейсов** в единую БД и выгрузки в Google Sheets (GAS) вместо ручной сводки отчётов: финансы, реклама, воронки продаж, остатки, платное хранение и отправления FBO/FBS.
+
+- `FastAPI` + `PostgreSQL` + `Celery / Redis` с разделением очередей `default` и `bulk` под долгие асинхронные отчёты, `Task Reaper` с graceful fallback.
+- Шифрование API-токенов (`Fernet`), аудит HTTP-запросов и автоматические алерты в Telegram / Web Push при изменении схем API маркетплейсов.
+
+### 3. B2B-интеграции CRM, аналитики и извлечения данных
+`Backend Engineer` · `Commercial` · `Private Repo`
+
+Инкрементальные пайплайны синхронизации между AmoCRM, отраслевыми CRM/ERP, PostgreSQL, Yandex DataLens и Google Sheets, плюс автоматизированное извлечение структурированных данных из коммерческих PDF-документов.
+
+- Идемпотентная загрузка с автоматической очисткой устаревших сущностей за период, CLI-режимы пересчёта и регламентное выполнение по расписанию.
+
+---
+
+## Selected Open Source (Public)
+
+Публичные репозитории, по которым можно оценить архитектуру, качество кода, типизацию и тесты.
+
+### [c2pax](https://github.com/denis-ershov/c2pax)
+`Python · Pydantic v2 · FastAPI · C2PA v1.3 / v2.0`
+
+Строго типизированный Python SDK и CLI для инспекции и криптографической верификации происхождения медиа и AI-контента.
+- Разделение декларативных данных и криптографического доверия (`inspect` vs `verify`)
+- Граф происхождения (`Provenance DAG`) с защитой от циклов, политики `TrustStore`, `mypy strict`
+
+### [Ozon-Delivery-for-Tilda](https://github.com/denis-ershov/Ozon-Delivery-for-Tilda)
+`TypeScript · Fastify · Next.js · PostgreSQL · Redis`
+
+`SDK-first` e-commerce монорепозиторий для интеграции Ozon Logistics с интернет-магазинами на Tilda.
+- Multi-tenant архитектура с разделением `Gateway API`, кабинета продавца (`Dashboard`) и автономного `IIFE`-виджета выбора ПВЗ
+- Адаптер логистического провайдера (`Ozon Logistics`) с retry/backoff, кешированием и логированием webhook-событий
+
+### [OpenStream-Engine](https://github.com/denis-ershov/OpenStream-Engine)
+`Rust · Linux nftables · OpenWrt · Shell`
+
+Кроссплатформенный движок декларативной маршрутизации сетевого трафика (Policy-Based Routing).
+- Нативное Rust-ядро (`openstream-core`): `Zero-Alloc Reverse Suffix Trie`, `LPM`, **~2.8 МБ VmRSS в простое** (замер на OpenWrt GL-MT6000)
+- Единый декларативный формат правил и интеграция с системным сетевым стеком Linux / OpenWrt
+
+### [weeek-to-linear](https://github.com/denis-ershov/weeek-to-linear)
+`TypeScript · Fastify · SSE · Vitest`
+
+CLI и Web UI инструмент миграции рабочих пространств из WEEEK в Linear.
+- Перенос иерархии проектов, задач, многоуровневых подзадач, статусов и комментариев
+- Безопасный перезапуск (`state.json`), симуляция `dry-run` и `SSE`-стриминг прогресса
+
+### [dashflow](https://github.com/denis-ershov/dashflow)
+`React 19 · TypeScript · Tailwind v4 · WXT · Vitest`
+
+Расширяемый браузерный дашборд (Chrome MV3 / Firefox XPI).
+- Модульная архитектура (`React.lazy`, 21 виджет), интеграция с 6 трекерами (Linear, Jira, Notion, Trello, Asana, YouGile)
+- Локальный MCP-хаб для ИИ-агентов и **953 автотеста**
+
+---
+
+## Technical Stack
+
+| Слой | Ключевые технологии |
+| :--- | :--- |
+| **Backend & Data** | `Python 3.12+` · `FastAPI` · `SQLAlchemy 2.0 (asyncpg)` · `Pydantic v2` · `Celery` · `Node.js` · `Fastify` · `PostgreSQL` · `Redis` · `SQLite (WAL)` |
+| **AI & Automation** | `LLM Pipelines` · `AI Agents (ReAct / MCP / Tool Calling)` · `RAG & Embeddings` · `Multi-provider Routing` · `Playwright / Camoufox` |
+| **Frontend** | `TypeScript` · `React 19` · `Next.js (App Router)` · `Tailwind CSS v4` · `TanStack Query / Table / Virtual` · `Vite` · `PWA` |
+| **Systems & Infra** | `Rust` · `Docker / Compose` · `Nginx` · `Caddy` · `PgBouncer` · `Linux (systemd, nftables)` · `GitHub Actions` · `Pytest` · `Vitest` |
+
+---
+
+## Формат сотрудничества
+
+- **Senior / Lead Full-Stack & AI Engineer** — в продуктовую команду или технологический стартап (архитектура и развитие бэкенда, AI-контуров и веб-платформы).
+- **B2B-разработка и автоматизация под ключ:**
+  - консолидация и аналитика маркетплейсов (Ozon, Wildberries, Яндекс.Маркет);
+  - прикладные AI-пайплайны, парсинг, обработка документов и внутренние сервисы;
+  - интеграции CRM, BI-витрин, Telegram-ботов и личных кабинетов.
+
+---
+
+## Контакты
 
 <p align="left">
-  <img src="https://komarev.com/ghpvc/?username=denis-ershov&style=flat-square" alt="denis-ershov views" />
-  <img src="https://img.shields.io/badge/Location-Moscow,%20Russia-0e75b6?style=flat-square&logo=googlemaps&logoColor=white" alt="Location" />
-</p>
-
----
-
-## 🚀 Обо мне / About Me
-
-Я Senior Full-Stack & AI Engineer: превращаю сложные идеи и процессы в готовые продукты — от архитектуры и разработки backend-систем до проектирования AI-решений, интеграции моделей и автоматизации сложных процессов.
-
-Разрабатываю масштабируемые веб-приложения, асинхронные сервисы и интеграционные платформы. В AI работаю с LLM, AI-агентами, RAG, orchestration, tool calling и интеграцией моделей в реальные production-системы — от отдельных AI-функций до полноценных интеллектуальных сервисов.
-
-Помимо разработки, интересуюсь сетевыми технологиями, reverse engineering и OpenWrt.
-
----
-
-## 📁 Избранные проекты / Featured Projects
-
-### 🎌 [AniSync](https://github.com/denis-ershov/anisync)
-> **Единый центр управления медиатекой ([anisync.ru](https://anisync.ru)): аниме, кинопремьеры и автоматический поиск раздач.**
-* **Стек**: Next.js 15 (App Router), React 19, TypeScript, PostgreSQL, Drizzle ORM, Redis / BullMQ, Serwist (PWA), Tailwind CSS.
-* **Фичи**: Модульная архитектура (Anime, Releases, Torrents). Двусторонняя синхронизация списков и прогресса (Shikimori, AniList, MyAnimeList), календарь мировых кинопремьер (TMDB Watchlist), умный автопоиск торрентов (Smart Torrent Hunting) через Prowlarr с отсевом экранок (CAM/TS), фоновые очереди без блокировки UI и Telegram-бот для уведомлений и отправки magnet-ссылок.
-
-### ⚙️ [OpenStream Engine](https://github.com/denis-ershov/OpenStream-Engine)
-> **Кроссплатформенный движок декларативной маршрутизации сетевого трафика (Policy-Based Routing).**
-* **Стек**: Rust (`openstream-core`), OpenWrt 24.10, Linux nftables, Sing-box / Mihomo, Shell, LuCI.
-* **Фичи**: Концепция «One Rule. Every Platform. Zero Overhead.» с единым форматом правил (`.osrule.yaml`), сверхлегкое ядро на Rust с поиском доменов через Reverse Suffix Trie и подсетей по LPM (память VmRSS ≈ 2.8 МБ), гранулярный роутинг стриминга и медиасервисов (Twitch, YouTube, Discord), Anti-DPI и селективное туннелирование без расшифровки TLS (No MITM) и без установки корневых CA-сертификатов на клиентские устройства.
-
-### 🔄 [weeek-to-linear](https://github.com/denis-ershov/weeek-to-linear)
-> **Инструмент миграции рабочего окружения из WEEEK в Linear с поддержкой Web UI и CLI.**
-* **Стек**: TypeScript 5, Node.js (>=22), Fastify, SSE, Vitest, Tsup, Tailwind CSS.
-* **Фичи**: Комплексный перенос проектов, задач, многоуровневых подзадач, комментариев (с сохранением Markdown и сопоставлением авторов), кастомных полей, колонок канбан-досок с автосозданием отсутствующих Workflow States в Linear, сопоставление исполнителей и наблюдателей (Subscribers / Watchers), сохранение состояния для безопасного перезапуска (`state.json`), симуляция `--dry-run`, Web UI в стиле Linear/Vercel с живым SSE-стримингом прогресса.
-
-### ▶️ [YouTube Autopilot](https://github.com/denis-ershov/YouTube-Autopilot)
-> **Интеллектуальное браузерное расширение для автоматизации рутинных действий на YouTube с учетом честного времени просмотра.**
-* **Стек**: React 19, TypeScript, WXT (Next-Gen Extension Framework), Tailwind CSS, Chrome MV3, Firefox MV2.
-* **Фичи**: Алгоритм честного времени просмотра `RealWatchTracker` (учет реальных интервалов непрерывного воспроизведения, скорости 1x–2x и активности вкладок вместо примитивных кликов), режим перемотки (Seek to 90%), конструктор правил автоматизации (Rule Engine: ЕСЛИ → КОГДА → ТОГДА) для автолайков и управления плейлистами, интерактивный Approval Mode и тихий фоновый режим.
-
-### 🇷🇺 [previews-for-ttv-yt-russian-language](https://github.com/denis-ershov/previews-for-ttv-yt-russian-language)
-> **Пользовательский скрипт русификации настроек расширения Previews для Twitch, YouTube и Kick.**
-* **Стек**: JavaScript / Userscript (Tampermonkey, Violentmonkey, Greasemonkey).
-* **Фичи**: Динамическое добавление русской локализации в DOM-дерево расширения на Twitch, YouTube и Kick, предотвращение дублирования элементов, оптимизированный MutationObserver и легкая интеграция без задержек в интерфейсе.
-
-### 🔌 [pllat-date-filter](https://github.com/denis-ershov/pllat-date-filter)
-> **WordPress плагин умной фильтрации по датам для Polylang Automatic AI Translation.**
-* **Стек**: PHP, WordPress API, JavaScript, CSS.
-* **Фичи**: Гибкая фильтрация публикаций по конкретным датам или диапазонам для автоматического перевода, автосдвиг даты по расписанию для обхода лимитов Bulk Size, встроенное кэширование запросов к БД, защита от утечек памяти и нативная интеграция в админку WordPress.
-
----
-
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://developer.mozilla.org/en-US/docs/Web/aws" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=aws" alt="aws" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/bash" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=bash" alt="bash" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/bootstrap" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=bootstrap" alt="bootstrap" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/bulma" target="_blank" rel="noreferrer"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bulma/bulma-plain.svg" alt="bulma" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/c" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=c" alt="c" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/chartjs" target="_blank" rel="noreferrer"> <img src="https://cdn.simpleicons.org/chartdotjs/FF6384" alt="chartjs" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/css3" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=css" alt="css3" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/d3js" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=d3" alt="d3js" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/django" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=django" alt="django" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/docker" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=docker" alt="docker" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/ember" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=ember" alt="ember" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/express" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=express" alt="express" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/fastapi" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=fastapi" alt="fastapi" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/figma" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=figma" alt="figma" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/firebase" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=firebase" alt="firebase" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/flask" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=flask" alt="flask" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/git" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=git" alt="git" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/go" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=go" alt="go" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/gulp" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=gulp" alt="gulp" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/html5" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=html" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/huggingface" target="_blank" rel="noreferrer"> <img src="https://cdn.simpleicons.org/huggingface" alt="huggingface" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/ifttt" target="_blank" rel="noreferrer"> <img src="https://cdn.simpleicons.org/ifttt" alt="ifttt" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/illustrator" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=illustrator" alt="illustrator" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/javascript" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=js" alt="javascript" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/kubernetes" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=kubernetes" alt="kubernetes" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/laravel" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=laravel" alt="laravel" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/linux" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=linux" alt="linux" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/materialize" target="_blank" rel="noreferrer"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" alt="materialize" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/mysql" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=mysql" alt="mysql" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/nextjs" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=nextjs" alt="nextjs" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/nginx" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=nginx" alt="nginx" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/nodejs" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=nodejs" alt="nodejs" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/numpy" target="_blank" rel="noreferrer"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="numpy" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/nuxtjs" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=nuxtjs" alt="nuxtjs" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/ollama" target="_blank" rel="noreferrer"> <img src="https://cdn.simpleicons.org/ollama" alt="ollama" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/openresty" target="_blank" rel="noreferrer"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" alt="openresty" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/photoshop" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=photoshop" alt="photoshop" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/php" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=php" alt="php" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/postgresql" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=postgres" alt="postgresql" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/postman" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=postman" alt="postman" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/pug" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=pug" alt="pug" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/python" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=py" alt="python" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/pytorch" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=pytorch" alt="pytorch" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/react" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=react" alt="react" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/redis" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=redis" alt="redis" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/redux" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=redux" alt="redux" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/rust" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=rust" alt="rust" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/sass" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=sass" alt="sass" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/sqlite" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=sqlite" alt="sqlite" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/tailwind" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=tailwind" alt="tailwind" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/typescript" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=ts" alt="typescript" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/vuejs" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=vue" alt="vuejs" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/vuepress" target="_blank" rel="noreferrer"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="vuepress" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/webpack" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=webpack" alt="webpack" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/zapier" target="_blank" rel="noreferrer"> <img src="https://cdn.simpleicons.org/zapier/FF4A00" alt="zapier" width="40" height="40"/> </a></p>
-
-<p align="center"><img src="https://streak-stats.demolab.com?user=denis-ershov&theme=react&locale=ru&timezone=GMT%2B3&date_format=j%20M%5B%20Y%5D" alt="GitHub Streak" /></p>
-
----
-
-## ✉️ Контакты / Connect with me
-
-<p align="left">
-  <a href="https://github.com/denis-ershov" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
   <a href="https://t.me/den1s_ershov" target="_blank">
-    <img src="https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
+    <img src="https://img.shields.io/badge/Telegram-@den1s__ershov-0f172a?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
   </a>
   <a href="mailto:dns.esv@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-dns.esv@gmail.com-334155?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
